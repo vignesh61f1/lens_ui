@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Sun, Moon, SearchCode } from 'lucide-react'
+import { ArrowLeft, Sun, Moon, SearchCode, BarChart2 } from 'lucide-react'
 import { useTheme } from '../theme.jsx'
 
 export default function Navbar({ title, back, actions }) {
@@ -52,6 +52,18 @@ export default function Navbar({ title, back, actions }) {
           {actions}
 
           <div className="h-6 w-px bg-[var(--border)] mx-1" />
+
+          {/* Benchmarks navigation portal */}
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={() => navigate('/benchmarks')}
+            className="p-2.5 rounded-xl transition-colors duration-300 bg-[var(--surface-2)] outline-none hover:text-white"
+            style={{ color: 'var(--text-muted)', border: '1px solid var(--border)' }}
+            title="Model Benchmarks"
+          >
+            <BarChart2 size={18} />
+          </motion.button>
 
           {/* Theme toggle */}
           <motion.button

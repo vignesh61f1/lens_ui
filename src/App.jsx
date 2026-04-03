@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './theme.jsx'
 import HomePage from './pages/HomePage'
 import CollectionPage from './pages/CollectionPage'
+import BenchmarksPage from './pages/BenchmarksPage'
 import './index.css'
 
 export default function App() {
@@ -10,6 +11,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/benchmarks" element={<BenchmarksPage />} />
           <Route path="/collections/:id" element={<CollectionPage />} />
         </Routes>
       </BrowserRouter>

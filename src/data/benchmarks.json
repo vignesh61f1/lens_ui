@@ -1,0 +1,68 @@
+{
+  "datasets": [
+    {
+      "id": "flickr8k",
+      "name": "Flickr8K",
+      "type": "retrieval",
+      "description": "Standard sentence-based image retrieval baseline.",
+      "metrics": [
+        {"name": "R@1", "score": 74.2},
+        {"name": "R@5", "score": 91.5},
+        {"name": "R@10", "score": 95.8}
+      ],
+      "highlights": {
+        "mrr": 81.3,
+        "latency_ms": 42
+      }
+    },
+    {
+      "id": "flickr30k",
+      "name": "Flickr30K",
+      "type": "retrieval",
+      "description": "Large-scale semantic scene retrieval benchmark.",
+      "metrics": [
+        {"name": "R@1", "score": 68.9},
+        {"name": "R@5", "score": 87.2},
+        {"name": "R@10", "score": 92.4}
+      ],
+      "highlights": {
+        "mrr": 74.5,
+        "latency_ms": 44
+      }
+    },
+    {
+      "id": "mscoco",
+      "name": "MS-COCO (5K)",
+      "type": "retrieval",
+      "description": "Industry gold-standard complex context retrieval.",
+      "metrics": [
+        {"name": "R@1", "score": 65.4},
+        {"name": "R@5", "score": 86.8},
+        {"name": "R@10", "score": 92.1}
+      ],
+      "highlights": {
+        "mrr": 70.8,
+        "latency_ms": 48
+      }
+    },
+    {
+      "id": "imagenet",
+      "name": "ImageNet (1K)",
+      "type": "classification",
+      "description": "Zero-shot category classification across 1000 standard classes.",
+      "metrics": [
+        {"name": "Top-1", "score": 68.5},
+        {"name": "Top-5", "score": 89.2}
+      ],
+      "highlights": {
+        "accuracy_top1": 68.5,
+        "latency_ms": 38
+      }
+    }
+  ],
+  "global_metrics": {
+    "parameters": "110M",
+    "embedding_dim": 512,
+    "avg_throughput_img_sec": 340
+  }
+}
