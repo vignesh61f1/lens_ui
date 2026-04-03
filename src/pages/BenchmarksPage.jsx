@@ -16,7 +16,7 @@ export default function BenchmarksPage() {
 
   return (
     <>
-      <Navbar title="Performance Showcase" back />
+      <Navbar title="Model Benchmarks" back />
       <div className="app-bg min-h-screen pt-12 pb-20 px-6">
         <div className="max-w-6xl mx-auto">
         
