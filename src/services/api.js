@@ -70,4 +70,9 @@ export const searchCollection = async (id, query, limit = 50, maxDistance = 1.95
   return data
 }
 
+export const setCollectionThumbnail = async (id, filename) => {
+  const { data } = await api.patch(`/collections/${id}/thumbnail`, { filename })
+  return data
+}
+
 export default api

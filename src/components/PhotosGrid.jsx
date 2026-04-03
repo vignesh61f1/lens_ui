@@ -9,7 +9,7 @@ const containerVariants = {
   }
 }
 
-export default function PhotosGrid({ results, collectionId }) {
+export default function PhotosGrid({ results, collectionId, currentThumbnail, onThumbnailChange }) {
   return (
     <motion.div 
       variants={containerVariants}
@@ -18,7 +18,13 @@ export default function PhotosGrid({ results, collectionId }) {
       className="flex flex-wrap gap-3 w-full after:content-[''] after:grow-[999999999] after:min-w-[50%]"
     >
       {results.map((result) => (
-        <ImageCard key={result.id || result.filename} result={result} collectionId={collectionId} />
+        <ImageCard 
+          key={result.id || result.filename} 
+          result={result} 
+          collectionId={collectionId} 
+          isThumbnail={result.filename === currentThumbnail}
+          onThumbnailChange={onThumbnailChange}
+        />
       ))}
     </motion.div>
   )

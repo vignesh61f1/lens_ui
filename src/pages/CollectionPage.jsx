@@ -343,6 +343,10 @@ export default function CollectionPage() {
               key="search-results"
               results={results.map(r => ({ ...r, _imgSrc: `/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
               collectionId={id}
+              currentThumbnail={collection?.thumbnail_file}
+              onThumbnailChange={(newThumb) => {
+                setCollection(curr => ({ ...curr, thumbnail_file: newThumb }))
+              }}
             />
           ) : (
             processed ? (
@@ -350,12 +354,20 @@ export default function CollectionPage() {
                 key="all-images"
                 results={sortedImages.map(r => ({ ...r, _imgSrc: `/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
                 collectionId={id}
+                currentThumbnail={collection?.thumbnail_file}
+                onThumbnailChange={(newThumb) => {
+                  setCollection(curr => ({ ...curr, thumbnail_file: newThumb }))
+                }}
               />
             ) : images.length > 0 ? (
               <PhotosGrid
                 key="raw-images"
                 results={sortedImages.map(img => ({ filename: img.filename, _imgSrc: `/collections/${id}/img/${encodeURIComponent(img.filename)}` }))}
                 collectionId={id}
+                currentThumbnail={collection?.thumbnail_file}
+                onThumbnailChange={(newThumb) => {
+                  setCollection(curr => ({ ...curr, thumbnail_file: newThumb }))
+                }}
               />
             ) : (
               <motion.div key="empty-collection" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col items-center justify-center py-32 text-center">

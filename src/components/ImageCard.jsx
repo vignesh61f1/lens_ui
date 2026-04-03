@@ -1,5 +1,7 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Image as ImageIcon, Check } from 'lucide-react'
+import { setCollectionThumbnail } from '../services/api'
 import Modal from './Modal'
 
 const FIELDS = [
@@ -19,10 +21,25 @@ const cardVariants = {
   }
 }
 
-export default function ImageCard({ result, collectionId }) {
+export default function ImageCard({ result, collectionId, isThumbnail, onThumbnailChange }) {
   const [hovered, setHovered] = useState(false)
   const [open, setOpen] = useState(false)
+  const [isUpdating, setIsUpdating] = useState(false)
   const cardRef = useRef(null)
+
+  const handleSetThumbnail = async (e) => {
+    e.stopPropagation()
+    if (isThumbnail || isUpdating) return
+    setIsUpdating(true)
+    try {
+      await setCollectionThumbnail(collectionId, result.filename)
+      if (onThumbnailChange) onThumbnailChange(result.filename)
+    } catch (err) {
+      alert("Failed to set thumbnail")
+    } finally {
+      setIsUpdating(false)
+    }
+  }
 
   const src = result._imgSrc
     ?? (collectionId
@@ -63,12 +80,28 @@ export default function ImageCard({ result, collectionId }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute inset-0 flex flex-col justify-end"
+                className="absolute inset-0 flex flex-col justify-between p-3"
                 style={{
-                  background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%)',
+                  background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)',
                 }}
               >
-                <div className="p-4">
+                <div className="flex justify-end">
+                   <motion.button
+                     whileHover={{ scale: 1.1 }}
+                     whileTap={{ scale: 0.9 }}
+                     onClick={handleSetThumbnail}
+                     className={`p-2 rounded-xl backdrop-blur-md border transition-all ${
+                       isThumbnail 
+                       ? 'bg-[var(--accent-1)] border-[var(--accent-1)] text-white' 
+                       : 'bg-black/40 border-white/10 text-white/70 hover:text-white hover:border-white/30'
+                     }`}
+                     title={isThumbnail ? "Current Thumbnail" : "Set as Collection Thumbnail"}
+                   >
+                     {isThumbnail ? <Check size={16} strokeWidth={3} /> : <ImageIcon size={16} />}
+                   </motion.button>
+                </div>
+
+                <div>
                   {result.caption && (
                     <p className="text-[13px] font-medium text-white/95 leading-relaxed line-clamp-3" style={{ textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>
                       {result.caption}
