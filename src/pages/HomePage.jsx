@@ -61,7 +61,7 @@ export default function HomePage() {
 
   return (
     <div className="app-bg pb-20 min-h-screen">
-      <Navbar actions={createBtn} title={<span className="font-bold text-xl tracking-tight text-gradient font-display">Lens</span>} />
+      <Navbar actions={createBtn} title={<span className="font-bold text-xl tracking-tight text-gradient font-display">Lens - Image AI</span>} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
