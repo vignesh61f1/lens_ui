@@ -1,11 +1,11 @@
-import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Sun, Moon, SearchCode, BarChart2 } from 'lucide-react'
-import { useTheme } from '../theme.jsx'
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowLeft, Sun, Moon, SearchCode, BarChart2 } from 'lucide-react';
+import { useTheme } from '../theme.jsx';
 
 export default function Navbar({ title, back, actions }) {
-  const navigate = useNavigate()
-  const { theme, toggle } = useTheme()
+  const navigate = useNavigate();
+  const { theme, toggle } = useTheme();
 
   return (
     <motion.header 
@@ -16,8 +16,6 @@ export default function Navbar({ title, back, actions }) {
       style={{ borderBottom: '1px solid var(--border)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-4">
-        
-        {/* Left: logo or back */}
         {back ? (
           <motion.button
             whileHover={{ x: -2 }}
@@ -40,21 +38,17 @@ export default function Navbar({ title, back, actions }) {
           </motion.div>
         )}
 
-        {/* Title */}
         <div className="flex-1 min-w-0 font-display">
           {title ?? (
             <span className="font-bold text-xl tracking-tight text-gradient">Lens</span>
           )}
         </div>
 
-        {/* Actions slot */}
         <div className="flex items-center gap-3">
           {actions}
 
           <div className="h-6 w-px bg-[var(--border)] mx-1" />
 
-
-          {/* Theme toggle */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.9 }}
@@ -74,5 +68,6 @@ export default function Navbar({ title, back, actions }) {
         </div>
       </div>
     </motion.header>
-  )
+  );
 }
+

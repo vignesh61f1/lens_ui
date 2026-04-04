@@ -13,40 +13,40 @@ const containerVariants = {
     opacity: 1,
     transition: { staggerChildren: 0.1 }
   }
-}
+};
 
 export default function HomePage() {
   const [collections, setCollections] = useState([])
   const [loading, setLoading] = useState(true)
 
   const loadCollections = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     try {
-      const data = await fetchCollections()
-      setCollections(data)
+      const data = await fetchCollections();
+      setCollections(data);
     } catch (err) {
-      console.error('Failed to load collections', err)
+      console.error('Failed to load collections', err);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     loadCollections()
   }, [loadCollections])
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this album?")) return
+    if (!window.confirm("Are you sure you want to delete this album?")) return;
     try {
-      await deleteCollection(id)
-      setCollections(prev => prev.filter(c => c.id !== id))
+      await deleteCollection(id);
+      setCollections(prev => prev.filter(c => c.id !== id));
     } catch (err) {
-      console.error('Failed to delete collection', err)
-      alert("Failed to delete collection")
+      console.error('Failed to delete collection', err);
+      alert("Failed to delete collection");
     }
-  }
+  };
 
-  const [showCreate, setShowCreate] = useState(false)
+  const [showCreate, setShowCreate] = useState(false);
 
   const createBtn = (
     <motion.button
@@ -57,7 +57,7 @@ export default function HomePage() {
     >
       <Plus size={16} strokeWidth={2.5} /> NEW ALBUM
     </motion.button>
-  )
+  );
 
   return (
     <div className="app-bg pb-20 min-h-screen">
@@ -133,5 +133,5 @@ export default function HomePage() {
         onSuccess={loadCollections}
       />
     </div>
-  )
+  );
 }

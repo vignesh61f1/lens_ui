@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion'
-import ImageCard from './ImageCard'
+import { motion } from 'framer-motion';
+import ImageCard from './ImageCard';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -7,7 +7,7 @@ const containerVariants = {
     opacity: 1,
     transition: { staggerChildren: 0.1 }
   }
-}
+};
 
 export default function PhotosGrid({ results, collectionId, currentThumbnail, onThumbnailChange }) {
   return (
@@ -27,5 +27,6 @@ export default function PhotosGrid({ results, collectionId, currentThumbnail, on
         />
       ))}
     </motion.div>
-  )
+  );
 }
+

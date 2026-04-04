@@ -19,22 +19,20 @@ const pageVariants = {
   exit: { opacity: 0, y: -15, transition: { duration: 0.2 } }
 }
 
-
 export default function CollectionPage() {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  // --- Data Hook Logics ---
-  const [collection, setCollection] = useState(null)
-  const [images, setImages] = useState([])
-  const [processed, setProcessed] = useState(false)
-  const [loadingImages, setLoadingImages] = useState(true)
+  const [collection, setCollection] = useState(null);
+  const [images, setImages] = useState([]);
+  const [processed, setProcessed] = useState(false);
+  const [loadingImages, setLoadingImages] = useState(true);
 
-  const [processing, setProcessing] = useState(false)
-  const [progress, setProgress] = useState(null)
+  const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState(null);
 
-  const [uploading, setUploading] = useState(false)
-  const [uploadPct, setUploadPct] = useState(0)
+  const [uploading, setUploading] = useState(false);
+  const [uploadPct, setUploadPct] = useState(0);
 
   const loadCollectionData = useCallback(async () => {
     setLoadingImages(true)
@@ -54,28 +52,30 @@ export default function CollectionPage() {
   }, [id, navigate])
 
   useEffect(() => {
-    loadCollectionData()
-  }, [loadCollectionData])
+    loadCollectionData();
+  }, [loadCollectionData]);
 
   useEffect(() => {
-    if (!processing) return
+    if (!processing) return;
     const iv = setInterval(async () => {
       try {
-        const d = await getCollectionStatus(id)
-        setProgress(d)
+        const d = await getCollectionStatus(id);
+        setProgress(d);
         if (d.status === 'done' || d.status === 'error') {
-          setProcessing(false)
-          clearInterval(iv)
-          if (d.status === 'done') { loadCollectionData() }
+          setProcessing(false);
+          clearInterval(iv);
+          if (d.status === 'done') {
+            loadCollectionData();
+          }
         }
       } catch (err) {
-        setProgress({ status: 'error', percent: 0, message: 'Status poll failed' })
-        setProcessing(false)
-        clearInterval(iv)
+        setProgress({ status: 'error', percent: 0, message: 'Status poll failed' });
+        setProcessing(false);
+        clearInterval(iv);
       }
-    }, 1000)
-    return () => clearInterval(iv)
-  }, [processing, id, loadCollectionData])
+    }, 1000);
+    return () => clearInterval(iv);
+  }, [processing, id, loadCollectionData]);
 
   const handleProcess = async (force = false) => {
     setProcessing(true)
@@ -89,77 +89,83 @@ export default function CollectionPage() {
   }
 
   const handleUploadImages = async (files) => {
-    if (!files || files.length === 0) return
-    setUploading(true); setUploadPct(0)
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    setUploadPct(0);
     try {
-      const CHUNK = 20
-      let done = 0
+      const CHUNK = 20;
+      let done = 0;
       for (let i = 0; i < files.length; i += CHUNK) {
-        const fd = new FormData()
-        const chunkFiles = Array.from(files).slice(i, i + CHUNK)
-        chunkFiles.forEach(f => fd.append('files', f))
+        const fd = new FormData();
+        const chunkFiles = Array.from(files).slice(i, i + CHUNK);
+        chunkFiles.forEach(f => fd.append('files', f));
         
-        await uploadToCollection(id, fd)
+        await uploadToCollection(id, fd);
         
-        done += chunkFiles.length
-        setUploadPct(Math.round((done / files.length) * 100))
+        done += chunkFiles.length;
+        setUploadPct(Math.round((done / files.length) * 100));
       }
-      loadCollectionData()
+      loadCollectionData();
     } catch (err) {
-      alert("Upload failed. Check console.")
-      console.error(err)
+      alert("Upload failed. Check console.");
+      console.error(err);
     } finally {
-      setUploading(false); setUploadPct(0)
+      setUploading(false);
+      setUploadPct(0);
     }
-  }
+  };
 
-  // --- Search Hook Logics ---
-  const [query, setQuery] = useState('')
-  const [maxDistance, setMaxDistance] = useState(1.95)
-  const [searching, setSearching] = useState(false)
-  const [results, setResults] = useState(null)
-  const [searchMeta, setSearchMeta] = useState(null)
-  const [searchError, setSearchError] = useState(null)
+  const [query, setQuery] = useState('');
+  const [maxDistance, setMaxDistance] = useState(1.95);
+  const [searching, setSearching] = useState(false);
+  const [results, setResults] = useState(null);
+  const [searchMeta, setSearchMeta] = useState(null);
+  const [searchError, setSearchError] = useState(null);
 
   const handleSearch = async (e) => {
-    e.preventDefault()
-    if (!query.trim()) return
-    setSearching(true); setSearchError(null); setResults(null)
+    e.preventDefault();
+    if (!query.trim()) return;
+    setSearching(true);
+    setSearchError(null);
+    setResults(null);
     try {
-      const data = await searchCollection(id, query, 50, maxDistance)
-      setResults(data.results)
-      setSearchMeta({ count: data.count, query: data.query })
+      const data = await searchCollection(id, query, 50, maxDistance);
+      setResults(data.results);
+      setSearchMeta({ count: data.count, query: data.query });
     } catch (err) {
-      setSearchError(err.response?.data?.detail || err.message)
+      setSearchError(err.response?.data?.detail || err.message);
     } finally { 
-      setSearching(false) 
+      setSearching(false);
     }
-  }
+  };
 
   const clearSearch = () => { 
-    setQuery(''); setResults(null); setSearchMeta(null); setSearchError(null) 
-  }
+    setQuery('');
+    setResults(null);
+    setSearchMeta(null);
+    setSearchError(null);
+  };
 
 
   const [sortMode, setSortMode] = useState('A-Z')
 
   const sortedImages = useMemo(() => {
     return [...images].sort((a, b) => {
-      if (sortMode === 'A-Z') return a.filename.localeCompare(b.filename)
-      if (sortMode === 'Z-A') return b.filename.localeCompare(a.filename)
-      if (sortMode === 'Newest') return (b.timestamp ? new Date(b.timestamp).getTime() : 0) - (a.timestamp ? new Date(a.timestamp).getTime() : 0)
-      if (sortMode === 'Oldest') return (a.timestamp ? new Date(a.timestamp).getTime() : 0) - (b.timestamp ? new Date(b.timestamp).getTime() : 0)
-      return 0
-    })
-  }, [images, sortMode])
+      if (sortMode === 'A-Z') return a.filename.localeCompare(b.filename);
+      if (sortMode === 'Z-A') return b.filename.localeCompare(a.filename);
+      if (sortMode === 'Newest') return (b.timestamp ? new Date(b.timestamp).getTime() : 0) - (a.timestamp ? new Date(a.timestamp).getTime() : 0);
+      if (sortMode === 'Oldest') return (a.timestamp ? new Date(a.timestamp).getTime() : 0) - (b.timestamp ? new Date(b.timestamp).getTime() : 0);
+      return 0;
+    });
+  }, [images, sortMode]);
 
   const fileRef = useRef(null)
 
   const handleAddImagesClick = (e) => {
-    const files = e.target.files
-    handleUploadImages(files)
-    e.target.value = ''
-  }
+    const files = e.target.files;
+    handleUploadImages(files);
+    e.target.value = '';
+  };
 
   // Upload button UI
   const uploadBtn = (
@@ -236,7 +242,7 @@ export default function CollectionPage() {
         <Play size={16} fill="currentColor" /> Process Images
       </motion.button>
     </div>
-  )
+  );
 
   return (
     <div className="app-bg pb-44 min-h-screen flex flex-col">
@@ -258,7 +264,9 @@ export default function CollectionPage() {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden glass-panel rounded-none border-t-0 border-l-0 border-r-0 border-b border-[var(--border)]"
           >
-            <p className="text-center text-[12px] font-bold uppercase tracking-widest py-3" style={{ color: 'var(--accent-text)' }}>{progress.message}</p>
+            <p className="text-center text-[12px] font-bold uppercase tracking-widest py-3" style={{ color: 'var(--accent-text)' }}>
+              {progress.message}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -270,7 +278,6 @@ export default function CollectionPage() {
         exit="exit"
         className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8"
       >
-        {/* Header Info */}
         <div className="flex items-center gap-4 mb-8">
           {searchMeta && (
             <div className="flex flex-col">
@@ -320,7 +327,6 @@ export default function CollectionPage() {
           )}
         </div>
 
-        {/* Content Grids */}
         <AnimatePresence>
           {(loadingImages || searching) ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -383,11 +389,15 @@ export default function CollectionPage() {
 
 
       <FloatingSearchHub 
-        query={query} setQuery={setQuery}
-        maxDistance={maxDistance} setMaxDistance={setMaxDistance}
-        searching={searching} handleSearch={handleSearch}
-        clearSearch={clearSearch} processed={processed}
+        query={query} 
+        setQuery={setQuery}
+        maxDistance={maxDistance} 
+        setMaxDistance={setMaxDistance}
+        searching={searching} 
+        handleSearch={handleSearch}
+        clearSearch={clearSearch} 
+        processed={processed}
       />
     </div>
-  )
+  );
 }

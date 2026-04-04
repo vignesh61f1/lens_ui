@@ -1,21 +1,25 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect } from 'react';
 
-const Ctx = createContext()
+const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => localStorage.getItem('lens-theme') || 'dark')
+  const [theme, setTheme] = useState(() => localStorage.getItem('lens-theme') || 'dark');
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('lens-theme', theme)
-  }, [theme])
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('lens-theme', theme);
+  }, [theme]);
 
-  const toggle = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
+  const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
 
-  return <Ctx.Provider value={{ theme, toggle }}>{children}</Ctx.Provider>
+  return (
+    <ThemeContext.Provider value={{ theme, toggle }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
-export const useTheme = () => useContext(Ctx)
+export const useTheme = () => useContext(ThemeContext);
 
 function stringToHash(str) {
   let hash = 0;
@@ -42,3 +46,4 @@ export function generateCollectionPalette(id) {
 
   return { from, to, glow, hue1, hue2 };
 }
+

@@ -1,9 +1,8 @@
-import { motion } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
-import { Images, CheckCircle, Clock, Trash2, Image as ImageIcon } from 'lucide-react'
-import { generateCollectionPalette } from '../theme.jsx'
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { Images, CheckCircle, Clock, Trash2, Image as ImageIcon } from 'lucide-react';
+import { generateCollectionPalette } from '../theme.jsx';
 
-// Variants for staggered entrance
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.95 },
   visible: { 
@@ -12,16 +11,23 @@ const cardVariants = {
     scale: 1,
     transition: { type: "spring", stiffness: 300, damping: 24 }
   }
-}
+};
 
 export default function CollectionCard({ collection, onDelete }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const date = new Date(collection.created_at + 'Z').toLocaleDateString(undefined, {
-    year: 'numeric', month: 'long', day: 'numeric',
-  })
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric',
+  });
 
-  const palette = generateCollectionPalette(collection.id)
+  const palette = generateCollectionPalette(collection.id);
+
+  const handleDelete = (e) => {
+    e.stopPropagation();
+    onDelete(collection.id);
+  };
 
   return (
     <motion.div
@@ -31,14 +37,12 @@ export default function CollectionCard({ collection, onDelete }) {
       className="group relative rounded-[20px] overflow-visible cursor-pointer"
       onClick={() => navigate(`/collections/${collection.id}`)}
     >
-      {/* Dynamic Aesthetic Glow mapped uniquely to album ID */}
       <div 
         className="absolute -inset-1 rounded-[24px] blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-700" 
         style={{ background: `linear-gradient(135deg, ${palette.from}, ${palette.to})` }}
       />
       
       <div className="relative glass-card rounded-[20px] overflow-hidden flex flex-col h-full w-full">
-        {/* Full-bleed thumbnail — Sleek modern ratio */}
         <div className="aspect-[4/3] w-full overflow-hidden relative" style={{ background: 'var(--surface-3)' }}>
           {collection.thumbnail ? (
             <img
@@ -53,11 +57,10 @@ export default function CollectionCard({ collection, onDelete }) {
             </div>
           )}
 
-          {/* Delete button component floating */}
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            onClick={e => { e.stopPropagation(); onDelete(collection.id) }}
+            onClick={handleDelete}
             className="absolute top-3 right-3 p-2 rounded-xl opacity-0 translate-y-[-10px] group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
             style={{ background: 'rgba(15, 23, 42, 0.6)', backdropFilter: 'blur(8px)' }}
           >
@@ -65,7 +68,6 @@ export default function CollectionCard({ collection, onDelete }) {
           </motion.button>
         </div>
 
-        {/* Info panel */}
         <div className="p-4 flex flex-col gap-1 relative z-10" style={{ background: 'var(--surface)' }}>
           <h3 
             className="text-[16px] font-bold tracking-tight truncate w-full font-display bg-clip-text text-transparent transition-all group-hover:brightness-125" 
@@ -101,5 +103,6 @@ export default function CollectionCard({ collection, onDelete }) {
         </div>
       </div>
     </motion.div>
-  )
+  );
 }
+

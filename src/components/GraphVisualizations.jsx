@@ -1,7 +1,10 @@
 import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Cell, PieChart, Pie } from 'recharts';
+import { 
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, 
+  Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Cell, 
+  PieChart, Pie 
+} from 'recharts';
 
-// Custom Tooltip for Glassmorphic styling
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
@@ -65,39 +68,39 @@ export const ClassificationRadar = ({ data }) => {
 };
 
 export const DonutGauge = ({ data }) => {
-    // Only picking the first metric (Top-1 typically) to display as a donut gauge
-    const targetValue = data[0]?.score || 0;
-    const pieData = [
-        { name: data[0]?.name, value: targetValue, fill: 'var(--accent-1)' },
-        { name: 'Remainder', value: 100 - targetValue, fill: 'var(--surface-3)' }
-    ];
+  const targetValue = data[0]?.score || 0;
+  const pieData = [
+    { name: data[0]?.name, value: targetValue, fill: 'var(--accent-1)' },
+    { name: 'Remainder', value: 100 - targetValue, fill: 'var(--surface-3)' }
+  ];
 
-    return (
-        <div className="w-full h-[250px] relative mt-4">
-            <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                    <Pie
-                        data={pieData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={70}
-                        outerRadius={90}
-                        startAngle={90}
-                        endAngle={-270}
-                        dataKey="value"
-                        stroke="none"
-                        cornerRadius={4}
-                    />
-                     <Tooltip content={<CustomTooltip />} />
-                </PieChart>
-            </ResponsiveContainer>
-            <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <span className="text-3xl font-bold font-mono text-gradient">{targetValue}%</span>
-                <span className="text-xs text-muted mt-1 uppercase tracking-wider">{data[0]?.name}</span>
-            </div>
-        </div>
-    );
+  return (
+    <div className="w-full h-[250px] relative mt-4">
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          <Pie
+            data={pieData}
+            cx="50%"
+            cy="50%"
+            innerRadius={70}
+            outerRadius={90}
+            startAngle={90}
+            endAngle={-270}
+            dataKey="value"
+            stroke="none"
+            cornerRadius={4}
+          />
+          <Tooltip content={<CustomTooltip />} />
+        </PieChart>
+      </ResponsiveContainer>
+      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+        <span className="text-3xl font-bold font-mono text-gradient">{targetValue}%</span>
+        <span className="text-xs text-muted mt-1 uppercase tracking-wider">{data[0]?.name}</span>
+      </div>
+    </div>
+  );
 };
+
 export const CaptioningRadar = ({ data }) => {
   return (
     <div className="w-full h-[300px] mt-4 flex justify-center items-center">
@@ -113,3 +116,4 @@ export const CaptioningRadar = ({ data }) => {
     </div>
   );
 };
+

@@ -1,9 +1,9 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { ThemeProvider } from './theme.jsx'
-import HomePage from './pages/HomePage'
-import CollectionPage from './pages/CollectionPage'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './theme.jsx';
+import HomePage from './pages/HomePage';
+import CollectionPage from './pages/CollectionPage';
 
-import './index.css'
+import './index.css';
 
 export default function App() {
   return (
@@ -15,5 +15,5 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </ThemeProvider>
-  )
+  );
 }
