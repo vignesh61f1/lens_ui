@@ -98,3 +98,18 @@ export const DonutGauge = ({ data }) => {
         </div>
     );
 };
+export const CaptioningRadar = ({ data }) => {
+  return (
+    <div className="w-full h-[300px] mt-4 flex justify-center items-center">
+      <ResponsiveContainer width="100%" height="100%">
+        <RadarChart cx="50%" cy="50%" outerRadius="70%" data={data}>
+          <PolarGrid stroke="#ffffff22" />
+          <PolarAngleAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 12 }} />
+          <PolarRadiusAxis angle={30} domain={[0, 150]} tick={{ fill: '#94a3b8', fontSize: 10 }} axisLine={false} />
+          <Radar name="Performance" dataKey="score" stroke="var(--accent-2)" fill="var(--accent-2)" fillOpacity={0.4} />
+          <Tooltip content={<CustomTooltip />} />
+        </RadarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+};
