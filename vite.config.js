@@ -7,6 +7,8 @@ export default defineConfig({
   server: {
     proxy: {
       '/collections': 'http://localhost:8000',
+      '/search': 'http://localhost:8000',
+      '/analytics': 'http://localhost:8000',
     },
   },
 })

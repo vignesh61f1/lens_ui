@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Plus, Layers } from 'lucide-react'
+import { Plus, Layers, BarChart2 } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import CollectionCard from '../components/CollectionCard'
 import CreateAlbumModal from '../features/CreateAlbumModal'
@@ -16,6 +17,7 @@ const containerVariants = {
 };
 
 export default function HomePage() {
+  const navigate = useNavigate()
   const [collections, setCollections] = useState([])
   const [loading, setLoading] = useState(true)
 
@@ -49,14 +51,25 @@ export default function HomePage() {
   const [showCreate, setShowCreate] = useState(false);
 
   const createBtn = (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      onClick={() => setShowCreate(true)}
-      className="btn-gradient flex items-center justify-center gap-2 px-5 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
-    >
-      <Plus size={16} strokeWidth={2.5} /> NEW ALBUM
-    </motion.button>
+    <div className="flex items-center gap-2">
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => navigate('/benchmarks')}
+        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
+        style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+      >
+        <BarChart2 size={15} strokeWidth={2.5} /> BENCHMARKS
+      </motion.button>
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => setShowCreate(true)}
+        className="btn-gradient flex items-center justify-center gap-2 px-5 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
+      >
+        <Plus size={16} strokeWidth={2.5} /> NEW ALBUM
+      </motion.button>
+    </div>
   );
 
   return (
