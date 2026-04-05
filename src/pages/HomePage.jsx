@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
-import { Plus, Layers, BarChart2 } from 'lucide-react'
+import { Plus, Layers, BarChart2, GitCompare } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import CollectionCard from '../components/CollectionCard'
@@ -60,6 +60,15 @@ export default function HomePage() {
         style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
       >
         <BarChart2 size={15} strokeWidth={2.5} /> BENCHMARKS
+      </motion.button>
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => navigate('/compare')}
+        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
+        style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+      >
+        <GitCompare size={15} strokeWidth={2.5} /> COMPARE
       </motion.button>
       <motion.button
         whileHover={{ scale: 1.05 }}

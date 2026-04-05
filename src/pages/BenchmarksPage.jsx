@@ -1,6 +1,6 @@
-import { useEffect, useState, Component } from 'react';
+
 import { motion } from 'framer-motion';
-import { BarChart2, Zap, Database, Cpu, Search, Activity, ImageIcon, Clock, Target } from 'lucide-react';
+import { BarChart2, Zap, Database, Cpu, Search, Activity, ImageIcon, Clock, Target, Info } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { RetrievalBarGraph, ClassificationRadar, DonutGauge, CaptioningRadar } from '../components/GraphVisualizations';
 import { getAnalytics } from '../services/api';
@@ -205,7 +205,7 @@ function BenchmarksPageInner() {
               <StatCard icon={ImageIcon}  label="Total Images"  value={(system.total_images ?? 0).toLocaleString()} sub={`across ${system.total_collections ?? 0} collections`} delay={0} />
               <StatCard icon={Search} label="Total Queries" value={search.total_queries ?? 0} sub={hasSearchData ? `~${search.avg_results_per_query} results/query` : 'Run a search to populate'} delay={0.07} />
               <StatCard icon={Clock}  label="Avg Latency"   value={hasSearchData ? `${search.avg_latency_ms} ms` : '—'} sub="per search query" delay={0.14} />
-              <StatCard icon={Target} label="Precision@1.8" value={hasSearchData ? `${search.precision_at_threshold}%` : '—'} sub="results within distance 1.8" delay={0.21} />
+              <StatCard icon={Target} label="Precision@1.85" value={hasSearchData ? `${search.precision_at_threshold}%` : '—'} sub="results within distance 1.85" delay={0.21} />
             </div>
 
             {/* ── Score Distribution + System Radar ── */}
@@ -302,13 +302,54 @@ function BenchmarksPageInner() {
                 </span>
                 {hasSearchData && (
                   <span style={{ color: 'var(--text-muted)' }}>
-                    Precision@1.8: <strong style={{ color: 'var(--accent-2)' }}>{search.precision_at_threshold ?? 0}%</strong> of results deemed relevant
+                    Precision@1.85: <strong style={{ color: 'var(--accent-2)' }}>{search.precision_at_threshold ?? 0}%</strong> of results deemed relevant
                   </span>
                 )}
               </div>
             </motion.div>
           </>
         )}
+        {/* ── Metrics Guide ── */}
+        {!loading && !error && (
+          <motion.div {...fadeUp(0.62)} className="mt-6">
+            <div className="flex items-center gap-2 mb-3">
+              <Info size={15} style={{ color: 'var(--text-muted)' }} />
+              <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Metrics Guide</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                { term: 'Precision@1.85', def: '% of returned results with cosine distance ≤ 1.85. Results above this are loosely related; below it are considered semantically relevant for cross-modal SigLIP search.', direction: 'higher' },
+                { term: 'Avg Latency', def: 'Mean time in milliseconds from query submission to results delivery, including embedding + vector search.', direction: 'lower' },
+                { term: 'Score Distribution', def: 'Histogram of cosine distances across all queries. Lower buckets (0–0.8) = tight semantic matches. Higher buckets = loose relevance.', direction: 'lower-bucket' },
+                { term: 'Filter Usage Rate', def: '% of queries where the system auto-detected keywords (camera model, lens, ISO etc.) and applied structured Qdrant filters.', direction: 'higher' },
+                { term: 'SigLIP ms/image', def: 'Average GPU time to encode one image into a 768-dimensional vector. Runs in batches of 16 with async prefetch.', direction: 'lower' },
+                { term: 'Florence-2 ms/image', def: 'Average GPU time for Florence-2-large to generate a detailed caption per image. The slowest step in the ingestion pipeline.', direction: 'lower' },
+                { term: 'Metadata Coverage', def: '% of indexed images that contain each EXIF field. Affects filter search quality — higher coverage = more precise keyword filtering.', direction: 'higher' },
+              ].map(({ term, def, direction }) => {
+                const isHigher = direction === 'higher';
+                const isLower = direction === 'lower';
+                const badge = isHigher
+                  ? { label: '↑ Higher is better', color: '#4ade80' }
+                  : isLower
+                  ? { label: '↓ Lower is better', color: '#f87171' }
+                  : { label: '← Left is better', color: '#60a5fa' };
+                return (
+                  <div key={term} className="rounded-xl px-4 py-3" style={{ background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <p className="font-mono text-xs font-bold" style={{ color: 'var(--accent-1)' }}>{term}</p>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                        style={{ background: badge.color + '22', color: badge.color }}>
+                        {badge.label}
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>{def}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+
       </div>
     </div>
   );
