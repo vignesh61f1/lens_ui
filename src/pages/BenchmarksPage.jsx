@@ -1,4 +1,5 @@
 
+import React, { Component, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart2, Zap, Database, Cpu, Search, Activity, ImageIcon, Clock, Target, Info } from 'lucide-react';
 import Navbar from '../components/Navbar';
