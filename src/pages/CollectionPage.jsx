@@ -9,6 +9,7 @@ import SkeletonGrid from '../components/SkeletonGrid'
 
 import FloatingSearchHub from '../features/FloatingSearchHub'
 import ProgressWidget from '../features/ProgressWidget'
+import DuplicateReviewPanel from '../features/DuplicateReviewPanel'
 
 import { getCollection, getCollectionImages, processCollection, getCollectionStatus, uploadToCollection, searchCollection } from '../services/api'
 
@@ -27,6 +28,8 @@ export default function CollectionPage() {
   const [images, setImages] = useState([]);
   const [processed, setProcessed] = useState(false);
   const [loadingImages, setLoadingImages] = useState(true);
+  const [reviewingDuplicates, setReviewingDuplicates] = useState(false);
+  const [duplicateMode, setDuplicateMode] = useState('files'); // 'files' = pre-processing, 'indexed' = post-processing
 
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(null);
@@ -85,6 +88,15 @@ export default function CollectionPage() {
     } catch (err) {
       setProgress({ status: 'error', percent: 0, message: `Server error: ${err.message}` })
       setProcessing(false)
+    }
+  }
+
+  const handleProcessWithDupCheck = () => {
+    if (images.length > 1) {
+      setDuplicateMode('files')
+      setReviewingDuplicates(true)
+    } else {
+      handleProcess(false)
     }
   }
 
@@ -233,6 +245,17 @@ export default function CollectionPage() {
   ) : (
     <div className="flex items-center gap-3">
       {uploadBtn}
+      {images.length > 1 && (
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => { setDuplicateMode('files'); setReviewingDuplicates(true); }}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-bold tracking-wide transition-colors glass-card"
+          style={{ color: 'var(--text-muted)', border: '1px solid var(--border)' }}
+        >
+          <CheckCircle size={14} className="text-[var(--accent-2)]" /> Scan Duplicates
+        </motion.button>
+      )}
       <motion.button
         whileHover={{ scale: 1.05, boxShadow: '0 8px 16px var(--accent-glow)' }}
         whileTap={{ scale: 0.95 }}
@@ -243,6 +266,24 @@ export default function CollectionPage() {
       </motion.button>
     </div>
   );
+
+  if (reviewingDuplicates) {
+    return (
+      <DuplicateReviewPanel 
+        collectionId={id}
+        mode={duplicateMode}
+        onClose={() => {
+          setReviewingDuplicates(false)
+          // If this was pre-processing mode, proceed to process after closing
+          if (duplicateMode === 'files') {
+            loadCollectionData()
+            handleProcess(false)
+          }
+        }} 
+        onResolved={() => loadCollectionData()} 
+      />
+    )
+  }
 
   return (
     <div className="app-bg pb-44 min-h-screen flex flex-col">
@@ -310,7 +351,18 @@ export default function CollectionPage() {
               </div>
               
               {images.length > 0 && (
-                <div className="ml-auto">
+                <div className="ml-auto flex items-center gap-4">
+                  {processed === true && images.length > 1 && (
+                    <motion.button 
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => { setDuplicateMode('indexed'); setReviewingDuplicates(true); }}
+                      className="px-4 py-2 rounded-xl text-[12px] font-bold uppercase tracking-widest text-[#FFF] hover:opacity-90 shadow-sm transition-all flex items-center gap-2"
+                      style={{ backgroundColor: 'var(--accent-2)' }}
+                    >
+                      <CheckCircle size={14} /> Scan Duplicates
+                    </motion.button>
+                  )}
                   <select 
                     value={sortMode}
                     onChange={e => setSortMode(e.target.value)}

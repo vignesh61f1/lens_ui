@@ -80,4 +80,24 @@ export const getAnalytics = async () => {
   return data
 }
 
+export const scanDuplicates = async (id) => {
+  const { data } = await api.get(`/collections/${id}/duplicatesScan`)
+  return data
+}
+
+export const resolveDuplicates = async (id, keep_id, delete_ids) => {
+  const { data } = await api.post(`/collections/${id}/duplicatesResolve`, { keep_id, delete_ids })
+  return data
+}
+
+export const scanDuplicatesFiles = async (id) => {
+  const { data } = await api.get(`/collections/${id}/duplicatesScanFiles`)
+  return data
+}
+
+export const resolveDuplicatesFiles = async (id, keep, deleteList) => {
+  const { data } = await api.post(`/collections/${id}/duplicatesResolveFiles`, { keep, delete: deleteList })
+  return data
+}
+
 export default api

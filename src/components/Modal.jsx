@@ -84,6 +84,8 @@ export default function Modal({ open, onClose, result, src, fields }) {
                 </div>
               )}
 
+
+
               {result?._distance != null && (
                 <div className="flex items-center justify-between p-5 rounded-[20px] relative overflow-hidden" style={{ background: 'var(--surface-3)' }}>
                   <div className="absolute inset-0 bg-gradient-to-r from-[var(--accent-glow)] to-transparent opacity-20" />
