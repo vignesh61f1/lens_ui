@@ -1,10 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, X } from 'lucide-react'
 
-export default function FloatingSearchHub({ query, setQuery, maxDistance, setMaxDistance, searching, handleSearch, clearSearch, processed }) {
+export default function FloatingSearchHub({ query, setQuery, searching, handleSearch, clearSearch, processed }) {
   if (!processed) return null
-  
-  const pct = ((maxDistance - 1.0) / 1.2) * 100
 
   return (
     <AnimatePresence>
@@ -20,7 +18,7 @@ export default function FloatingSearchHub({ query, setQuery, maxDistance, setMax
           className="glass-panel rounded-[24px] p-5 relative overflow-hidden shadow-2xl border-[1px] border-[var(--border-highlight)]"
         >
           <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[var(--accent-1)] to-[var(--accent-2)]" />
-          
+
           <div className="flex items-center gap-3">
             <Search size={22} className="text-[var(--accent-1)] shrink-0" strokeWidth={2.5} />
             <input
@@ -32,35 +30,16 @@ export default function FloatingSearchHub({ query, setQuery, maxDistance, setMax
             />
             <AnimatePresence>
               {query && (
-                <motion.button 
+                <motion.button
                   initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-                  type="button" 
-                  onClick={clearSearch} 
+                  type="button"
+                  onClick={clearSearch}
                   className="p-1 rounded-full hover:bg-[var(--surface-3)] text-[var(--text-muted)] transition-colors"
                 >
                   <X size={16} />
                 </motion.button>
               )}
             </AnimatePresence>
-          </div>
-
-          <div className="flex items-center gap-4 mt-5 pt-4 border-t border-[var(--border)]">
-            <div className="flex flex-col leading-tight shrink-0">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#8b5cf6]">Strictness</span>
-              <span className="text-[13px] font-mono font-bold text-gradient mt-0.5">{maxDistance.toFixed(2)}</span>
-            </div>
-            
-            <div className="relative flex-1 h-[20px] flex items-center shrink-0">
-              <div className="absolute inset-x-0 h-1.5 rounded-full bg-[var(--surface-3)]" />
-              <div className="absolute left-0 h-1.5 rounded-full bg-gradient-to-r from-[var(--accent-1)] to-[var(--accent-2)]" style={{ width: `${pct}%` }} />
-              <input
-                type="range" min="1.0" max="2.2" step="0.05"
-                value={maxDistance}
-                onChange={e => setMaxDistance(parseFloat(e.target.value))}
-                className="absolute inset-x-0 w-full slider-thumb z-10"
-              />
-            </div>
-            
             <motion.button
               type="submit"
               disabled={searching || !query.trim()}
@@ -68,7 +47,7 @@ export default function FloatingSearchHub({ query, setQuery, maxDistance, setMax
               whileTap={{ scale: (searching || !query.trim()) ? 1 : 0.95 }}
               className="btn-gradient px-6 py-2.5 rounded-xl text-[13px] font-bold tracking-widest uppercase shrink-0 disabled:opacity-50 transition-all ml-2"
             >
-              {searching ? 'Parsing...' : 'Search Engine'}
+              {searching ? 'Parsing...' : 'Search'}
             </motion.button>
           </div>
         </form>

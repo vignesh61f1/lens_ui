@@ -63,9 +63,9 @@ export const getCollectionStatus = async (id) => {
   return data
 }
 
-export const searchCollection = async (id, query, limit = 50, maxDistance = 1.95) => {
+export const searchCollection = async (id, query, limit = 200) => {
   const { data } = await api.get(`/collections/${id}/search`, {
-    params: { q: query, limit, max_distance: maxDistance }
+    params: { q: query, limit }
   })
   return data
 }

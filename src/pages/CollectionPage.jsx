@@ -128,7 +128,6 @@ export default function CollectionPage() {
   };
 
   const [query, setQuery] = useState('');
-  const [maxDistance, setMaxDistance] = useState(1.95);
   const [searching, setSearching] = useState(false);
   const [results, setResults] = useState(null);
   const [searchMeta, setSearchMeta] = useState(null);
@@ -141,7 +140,7 @@ export default function CollectionPage() {
     setSearchError(null);
     setResults(null);
     try {
-      const data = await searchCollection(id, query, 50, maxDistance);
+      const data = await searchCollection(id, query);
       setResults(data.results);
       setSearchMeta({ count: data.count, query: data.query });
     } catch (err) {
@@ -440,14 +439,12 @@ export default function CollectionPage() {
 
 
 
-      <FloatingSearchHub 
-        query={query} 
+      <FloatingSearchHub
+        query={query}
         setQuery={setQuery}
-        maxDistance={maxDistance} 
-        setMaxDistance={setMaxDistance}
-        searching={searching} 
+        searching={searching}
         handleSearch={handleSearch}
-        clearSearch={clearSearch} 
+        clearSearch={clearSearch}
         processed={processed}
       />
     </div>
