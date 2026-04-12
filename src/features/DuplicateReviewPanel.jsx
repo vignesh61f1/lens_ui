@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Trash2, ShieldCheck, Copy, Image as LucideImage, ChevronRight, Check } from 'lucide-react'
-import { scanDuplicates, resolveDuplicates, scanDuplicatesFiles, resolveDuplicatesFiles } from '../services/api'
+import { scanDuplicates, resolveDuplicates, scanDuplicatesFiles, resolveDuplicatesFiles, API_BASE_URL } from '../services/api'
 
 export default function DuplicateReviewPanel({ collectionId, onClose, onResolved, mode = 'files' }) {
   const [loading, setLoading] = useState(true)
@@ -90,7 +90,7 @@ export default function DuplicateReviewPanel({ collectionId, onClose, onResolved
   }
 
   const getImgId = (img) => img.id || img.filename
-  const getImgSrc = (img) => `/collections/${collectionId}/img/${encodeURIComponent(img.filename)}`
+  const getImgSrc = (img) => `${API_BASE_URL}/collections/${collectionId}/img/${encodeURIComponent(img.filename)}`
 
   if (loading) {
     return (

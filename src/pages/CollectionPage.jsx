@@ -11,7 +11,7 @@ import FloatingSearchHub from '../features/FloatingSearchHub'
 import ProgressWidget from '../features/ProgressWidget'
 import DuplicateReviewPanel from '../features/DuplicateReviewPanel'
 
-import { getCollection, getCollectionImages, processCollection, getCollectionStatus, uploadToCollection, searchCollection } from '../services/api'
+import { getCollection, getCollectionImages, processCollection, getCollectionStatus, uploadToCollection, searchCollection, API_BASE_URL } from '../services/api'
 
 
 const pageVariants = {
@@ -398,7 +398,7 @@ export default function CollectionPage() {
           ) : results !== null && results.length > 0 ? (
             <PhotosGrid
               key="search-results"
-              results={results.map(r => ({ ...r, _imgSrc: `/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
+              results={results.map(r => ({ ...r, _imgSrc: `${API_BASE_URL}/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
               collectionId={id}
               currentThumbnail={collection?.thumbnail_file}
               onThumbnailChange={(newThumb) => {
@@ -409,7 +409,7 @@ export default function CollectionPage() {
             processed ? (
               <PhotosGrid
                 key="all-images"
-                results={sortedImages.map(r => ({ ...r, _imgSrc: `/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
+                results={sortedImages.map(r => ({ ...r, _imgSrc: `${API_BASE_URL}/collections/${id}/img/${encodeURIComponent(r.filename)}` }))}
                 collectionId={id}
                 currentThumbnail={collection?.thumbnail_file}
                 onThumbnailChange={(newThumb) => {
@@ -419,7 +419,7 @@ export default function CollectionPage() {
             ) : images.length > 0 ? (
               <PhotosGrid
                 key="raw-images"
-                results={sortedImages.map(img => ({ filename: img.filename, _imgSrc: `/collections/${id}/img/${encodeURIComponent(img.filename)}` }))}
+                results={sortedImages.map(img => ({ filename: img.filename, _imgSrc: `${API_BASE_URL}/collections/${id}/img/${encodeURIComponent(img.filename)}` }))}
                 collectionId={id}
                 currentThumbnail={collection?.thumbnail_file}
                 onThumbnailChange={(newThumb) => {

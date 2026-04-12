@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Images, CheckCircle, Clock, Trash2, Image as ImageIcon } from 'lucide-react';
 import { generateCollectionPalette } from '../theme.jsx';
+import { API_BASE_URL } from '../services/api';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30, scale: 0.95 },
@@ -46,7 +47,7 @@ export default function CollectionCard({ collection, onDelete }) {
         <div className="aspect-[4/3] w-full overflow-hidden relative" style={{ background: 'var(--surface-3)' }}>
           {collection.thumbnail ? (
             <img
-              src={collection.thumbnail}
+              src={`${API_BASE_URL}${collection.thumbnail}`}
               alt={collection.name}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"

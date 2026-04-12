@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Image as ImageIcon, Check } from 'lucide-react';
-import { setCollectionThumbnail } from '../services/api';
+import { setCollectionThumbnail, API_BASE_URL } from '../services/api';
 import Modal from './Modal';
 
 const FIELDS = [
@@ -43,8 +43,8 @@ export default function ImageCard({ result, collectionId, isThumbnail, onThumbna
 
   const src = result._imgSrc
     ?? (collectionId
-      ? `/collections/${collectionId}/img/${encodeURIComponent(result.filename)}`
-      : `/images/${encodeURIComponent(result.filename)}`);
+      ? `${API_BASE_URL}/collections/${collectionId}/img/${encodeURIComponent(result.filename)}`
+      : `${API_BASE_URL}/images/${encodeURIComponent(result.filename)}`);
 
   return (
     <>

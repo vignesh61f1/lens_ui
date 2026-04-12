@@ -1,9 +1,10 @@
 import axios from 'axios'
 
-// We configure a singleton Axios instance.
-// In dev, the Vite proxy directs these to localhost:8000
+const API_BASE_URL = 'http://localhost:8000';
+export { API_BASE_URL };
+
 const api = axios.create({
-  baseURL: '/',
+  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
