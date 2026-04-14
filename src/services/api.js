@@ -76,11 +76,6 @@ export const setCollectionThumbnail = async (id, filename) => {
   return data
 }
 
-export const getAnalytics = async () => {
-  const { data } = await api.get('/analytics')
-  return data
-}
-
 export const scanDuplicates = async (id) => {
   const { data } = await api.get(`/collections/${id}/duplicatesScan`)
   return data

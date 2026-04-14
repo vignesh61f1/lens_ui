@@ -55,15 +55,6 @@ export default function HomePage() {
       <motion.button
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        onClick={() => navigate('/benchmarks')}
-        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
-        style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
-      >
-        <BarChart2 size={15} strokeWidth={2.5} /> BENCHMARKS
-      </motion.button>
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
         onClick={() => navigate('/compare')}
         className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-bold tracking-wide"
         style={{ background: 'var(--surface-2)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
